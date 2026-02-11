@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="hero">
+      <!-- GIF container -->
+      <div class="gif-container" id="gif-crying-popup">
+        <img src="asset/crying.gif" alt="Funny GIF" />
+      </div>
+      <div class="gif-container" id="gif-happy-popup">
+        <img src="asset/happy.gif" alt="Funny GIF" />
+      </div>
+      <div class="btn-container">
+        <button class="love-btn" id="yes-btn">Yes</button>
+        <button class="love-btn" id="no-btn">No</button>
+      </div>
+    </div>
+
+    <!-- Audio (hidden) -->
+    <audio id="no-audio" src="asset/cryings.mp3"></audio>
+    <audio id="yes-audio" src="asset/happy.mp3"></audio>
+  </body>
+
+  <script>
+    // yes logic
+    const yesBtn = document.getElementById("yes-btn");
+    const gifHappy = document.getElementById("gif-happy-popup");
+    const yesAudio = document.getElementById("yes-audio");
+    // no logic
+    const noBtn = document.getElementById("no-btn");
+    const gifNo = document.getElementById("gif-crying-popup");
+    const audioNo = document.getElementById("no-audio");
+
+    yesBtn.addEventListener("click", () => {
+      gifHappy.style.display = "block";
+      gifNo.style.display = "none";
+      // Play audio
+      yesAudio.currentTime = 0; // restart if played before
+      yesAudio.play();
+      yesAudio.loop = true;
+      noBtn.disabled = true;
+      audioNo.pause(); // stop no audio if playing
+      // Redirect after 10 seconds (10000 ms)
+      setTimeout(() => {
+        window.location.href = "second.html"; // replace with your target URL
+      }, 8000);
+    });
+
+    noBtn.addEventListener("click", () => {
+      gifNo.style.display = "block";
+      gifHappy.style.display = "none";
+
+      // Play audio
+      audioNo.currentTime = 0; // restart if played before
+      audioNo.play();
+      audioNo.loop = true;
+      yesAudio.pause(); // stop yes audio if playing
+    });
+  </script>
+</html>

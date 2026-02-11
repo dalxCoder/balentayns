@@ -1,0 +1,82 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: "Poppins", sans-serif;
+}
+
+.hero {
+  position: relative;
+  height: 100vh;
+  background-image: url("asset/image_8.jpeg"); /* your image */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: flex-end;
+  overflow: hidden;
+  flex-direction: column;
+}
+
+/* Blur overlay */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Button */
+.btn-container {
+  display: flex;
+  justify-content: space-evenly;
+  padding: 30px;
+  background-color: rgba(17, 17, 17, 0.8); /* 0.8 = 80% opacity */
+}
+.love-btn {
+  position: relative;
+  z-index: 2;
+  padding: 16px 40px;
+  font-size: 1.2rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(135deg, #ff4d6d, #ff758f);
+  box-shadow: 0 15px 30px rgba(255, 77, 109, 0.5);
+  transition: all 0.3s ease;
+  margin-bottom: 10px;
+  animation: jump 0.6s ease infinite alternate;
+}
+
+/* Hover effect */
+.love-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 20px 40px rgba(255, 77, 109, 0.8);
+}
+/* Keyframes */
+@keyframes jump {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-10px);
+  }
+}
+
+/* GIF container (hidden by default) */
+.gif-container {
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: none; /* hide initially */
+  z-index: 10;
+}
+
+.gif-container img {
+  max-width: 300px;
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}

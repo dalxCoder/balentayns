@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bootstrap Carousel with Cards</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html {
+        height: 100%;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        position: relative;
+        height: 100vh;
+        background-image: url("asset/animated.jpeg"); /* your image */
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .carousel-item .card {
+        width: 19rem;
+        height: 70vh;
+        background-color: rgba(
+          0,
+          0,
+          0,
+          0.7
+        ); /* semi-transparent black background */
+        color: #f5f5f5; /* text stays fully opaque */
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+        border: none; /* optional: remove border */
+        box-shadow: 0 0 20px rgba(239, 120, 142); /* optional: subtle glow */
+        padding: 1rem;
+      }
+      .carousel-item:first-child .card p {
+        font-size: 12px; /* adjust as needed */
+      }
+      .carousel-item:nth-child(2) .card p {
+        font-size: 13px; /* adjust as needed */
+      }
+    </style>
+
+    <!-- body { display: flex; justify-content: center; /* horizontal center */
+    align-items: center; /* vertical center */ height: 100vh; background-image:
+    url("asset/img-1.png"); /* your image */ } -->
+  </head>
+  <body>
+    <div class="container">
+      <div id="cardCarousel" class="carousel slide" data-bs-interval="false">
+        <div class="carousel-inner">
+          <!-- Slide 1 -->
+          <div class="carousel-item active">
+            <div class="card text-center mx-auto">
+              <div class="card-body">
+                <h5 class="card-title">MY LOVE🥰</h5>
+                <p class="card-text">
+                  Hi <span style="font-weight: 900">GONG</span>👋, Gihimo nako
+                  ni nga website para ipahibalo nimo nga mao gihapon ko, ang
+                  imong nakaila nga si Dale sauna 😊. Basin ma-feel nimo nga
+                  nakalimot ko sa Valentine's Day tungod kay hapit na ta
+                  magpakasal, pero wala gyud. Pasayloa ko kung wala koy mahatag
+                  nga regalo o date karong Valentine's tungod sa financial nga
+                  sitwasyon kay nagatigum ta para sa atong kasal. Gihandom nako
+                  nga mabati nimo ang akong gugma bisan sa simple nga paagi, ug
+                  matag bukas nimo ani nga website, mahinumduman nimo ko ❤️.
+                  Gahilak ko samtang ga type ani AHAHAHA, pero tinuod kaayo ang
+                  akong gibati. Anaa na ta sa stage nga magpakasal na ta, bisan
+                  wala ka kahibalo unsa ko ka-excited, mahal. Nag-ampo ko sa
+                  GINOO nga tagaan ta ug maayo nga panglawas ug matuman nato ang
+                  atong mga pangandoy sa kinabuhi. I love you, MAHAL KO ❤️❤️😊.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="carousel-item">
+            <div class="card text-center mx-auto">
+              <div class="card-body">
+                <h5 class="card-title">MEMORIES TOGETHER😘</h5>
+                <div style="margin-top: 60px">
+                  <div style="width: 250px">
+                    <img style="width: 100%" src="asset/collage.jpg" alt="" />
+                  </div>
+                  <p style="margin-top: 10px">
+                    I've picked some randoms pics from our memories together😊
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="carousel-item">
+            <div class="card text-center mx-auto">
+              <div class="card-body">
+                <p class="card-text">
+                  Be Ready GINHAWAG LAWM BSIN MAHUROT IMONG KUSOG! AHAHAH😂
+                </p>
+                <button
+                  type="button"
+                  onclick="location.href = 'third.html'"
+                  class="btn btn-primary"
+                >
+                  PROCEED NA DAYUN
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel Controls -->
+        <button
+          class="carousel-control-prev"
+          type="button"
+          data-bs-target="#cardCarousel"
+          data-bs-slide="prev"
+        >
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button
+          class="carousel-control-next"
+          type="button"
+          data-bs-target="#cardCarousel"
+          data-bs-slide="next"
+        >
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+    <audio id="bg-audio" src="asset/loveSong.mp3" autoplay loop></audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
